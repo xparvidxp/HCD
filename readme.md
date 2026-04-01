@@ -10,3 +10,13 @@ Vandaag heb ik gewerkt aan mijn Chrome extension en vooral geprobeerd te snappen
 # Artikel Weekly Geek
 
 De artikelen van Vasilis gaan over dat je niet moet ontwerpen voor “iedereen tegelijk”, maar juist voor één specifiek persoon of een kleine groep, bijvoorbeeld iemand met een beperking. Door zo gericht te werken, kom je op nieuwe ideeën die uiteindelijk voor meer mensen goed werken. In het tweede artikel zeggen ze dat je soms juist designregels moet omdraaien of breken om creatiever te worden en betere oplossingen te bedenken.
+
+# User test 1 - Ihab
+
+Ihab gebruikt geen google extensions, hij geeft aan dat een extension met de functionaliteiten van mijn concept niet altijd handig zijn,
+maar wel handig kunnen zijn. Ik ga doorbouwen aan een nuttige extension voor hem
+
+# Dag 2 31 Maart
+
+Vandaag heb ik verder gewerkt aan mijn Chrome extension en me vooral gericht op het opslaan en terugzetten van focus. Ik heb geleerd hoe ik data kan opslaan met chrome.storage en hoe ik een element later weer kan terugvinden en focussen. Ook heb ik het zo gemaakt dat de focus automatisch wordt gezet bij het laden van de pagina. Dit heeft me ongeveer 3 uur gekost. Morgen wil ik het robuuster maken en verder testen.
+

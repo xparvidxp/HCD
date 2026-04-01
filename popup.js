@@ -6,18 +6,19 @@ const jumpBtn = document.querySelector('.jumpToFocus');
 const statusEl = document.querySelector('#status');
 
 // Functies
-
 // Logica
 
-saveBtn.addEventListener('click', async () => {
-
+saveBtn.addEventListener('click', async () => { // wacht op klik, stuurt bericht naar content js om actie uit te voeren
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    chrome.tabs.sendMessage(tab.id, { action: 'saveFocusPos'});
 });
 
-// removeBtn.addEventListener('click', async () => {
-// });
+removeBtn.addEventListener('click', async () => {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    chrome.tabs.sendMessage(tab.id, { action: 'removeFocusPos'});
+});
 
-// jumpBtn.addEventListener('click', async () => {
-// });
-
-// Bronnen: 
-// https://developer.chrome.com/docs/extensions/develop/concepts/messaging
+jumpBtn.addEventListener('click', async () => {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    chrome.tabs.sendMessage(tab.id, { action: 'jumpToFocus'});
+});
