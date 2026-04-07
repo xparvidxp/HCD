@@ -35,5 +35,11 @@ Kan het ook anders? ..
 Low Tech Magazine
 Server uit afval gevist en hergebruikt als publieke server
 
+# Dag 3 6 April
+
+Vrije dag
+
+# Dag 4 7 April
+
 
 
