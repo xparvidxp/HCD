@@ -20,3 +20,20 @@ maar wel handig kunnen zijn. Ik ga doorbouwen aan een nuttige extension voor hem
 
 Vandaag heb ik verder gewerkt aan mijn Chrome extension en me vooral gericht op het opslaan en terugzetten van focus. Ik heb geleerd hoe ik data kan opslaan met chrome.storage en hoe ik een element later weer kan terugvinden en focussen. Ook heb ik het zo gemaakt dat de focus automatisch wordt gezet bij het laden van de pagina. Dit heeft me ongeveer 3 uur gekost. Morgen wil ik het robuuster maken en verder testen.
 
+# Weekly Nerd - Rosa
+
+Wat is een hacker: 
+Een hacker is iemand met diepgaande kennis van computers en netwerken die digitale systemen onderzoekt, binnendringt of aanpast.
+
+Zelf dingen maken wordt steeds lastiger door planned obsolescence.
+Reparatie en hacken wordt expres tegengewerkt. De enige optie lijkt een product opnieuw kopen.
+Je krijgt een grotere afhankelijkheid. Niet alleen als consumenten, maar ook producenten en overheden.
+Veel overheidsdiensten die worden uitbesteed aan Amerikaanse bedrijven, zoals Microsoft.
+
+Kan het ook anders? .. 
+
+Low Tech Magazine
+Server uit afval gevist en hergebruikt als publieke server
+
+
+
