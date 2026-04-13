@@ -41,5 +41,15 @@ Vrije dag
 
 # Dag 4 7 April
 
+Testdag -> Positieve reactie, het ontwerp bevalt. Wel een aantal (mogelijke) toevoegingen:
 
+- Geluidje bij focus
+- Uitleg toevoegen in extension
+- Optie om meerdere shortcuts toe te voegen
+- Overzicht van de shortcuts die je al hebt gemaakt
 
+# Dag 5 8 April
+
+Vandaag heb ik mijn extension verbeterd op basis van feedback, 
+zoals het toevoegen van geluid bij acties en het betrouwbaarder maken van het opslaan van de focus met chrome.storage.
+Dit heeft me ongeveer 3 uur gekost.

@@ -15,5 +15,14 @@
         "js": ["content.js"],
         "run_at": "document_idle"
         }
-    ]
+    ],
+    "web_accessible_resources": [
+    {
+        "resources": ["Assets/freesound_community-short-beep-tone-47916.mp3",
+        "Assets/Elevenlabs_removed-saved-focus.mp3",
+        "Assets/Elevenlabs_saved-focus.mp3"
+    ],
+        "matches": ["<all_urls>"]
     }
+]    
+}

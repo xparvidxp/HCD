@@ -1,102 +1,129 @@
 // Elementen en Variabelen
 
 let curActiveElement = document.activeElement;
+let savedFocusPos = null;
 
-let savedFocusPos = null
+const jumpSound = new Audio(chrome.runtime.getURL('Assets/freesound_community-short-beep-tone-47916.mp3'));
+const removedSound = new Audio(chrome.runtime.getURL('Assets/Elevenlabs_removed-saved-focus.mp3'));
+const saveSound = new Audio(chrome.runtime.getURL('Assets/Elevenlabs_saved-focus.mp3'));
 
 // Functies
 
-function updateActiveElement() { // curActiveElement wordt het actieve element op dat moment
+function updateActiveElement() {
     curActiveElement = document.activeElement;
     console.log('Active element updated:', curActiveElement);
 }
 
-function updateFocusPosition() { // sla de huidige focuspositie op in savedFocusPos
+function getSelectorFromElement(el) {
+    if (!el) return null;
+
+    if (el.id) {
+        return `#${el.id}`;
+    }
+
+    if (el.tagName === 'A' && el.getAttribute('href')) {
+        return `a[href="${el.getAttribute('href')}"]`;
+    }
+
+    if (el.getAttribute('aria-label')) {
+        return `${el.tagName.toLowerCase()}[aria-label="${el.getAttribute('aria-label')}"]`;
+    }
+
+    return el.tagName.toLowerCase();
+}
+
+function updateFocusPosition() {
     const el = document.activeElement;
-    
-    if (!el) return; // stopt met code als el geen waarde heeft
+    if (!el) return;
 
-    let selector;
-
-    if (el.id) { // maakt van het element een selector, met fallbacks
-        selector = `#${el.id}`;
-    }
-    else if (el.tagName === 'A' && el.getAttribute('href')) {
-        selector = `a[href="${el.getAttribute('href')}"]`;
-    }
-    else {
-        selector = el.tagName.toLowerCase();
-    }
+    const selector = getSelectorFromElement(el);
+    if (!selector) return;
 
     savedFocusPos = selector;
 
-    chrome.storage.local.set({
-    focusPos: selector
+    chrome.storage.local.set({ focusPos: selector }, () => {
+        console.log('Focus position saved as selector:', savedFocusPos);
     });
-
-    console.log('Focus position saved as selector:', savedFocusPos);
 }
 
-function removeFocusPosition() { // sla de huidige focuspositie op in savedFocusPos
+function removeFocusPosition() {
     savedFocusPos = null;
+
     chrome.storage.local.remove('focusPos', () => {
         console.log('Focus position removed.');
     });
 }
 
-function jumpFocusPosition() { // springt naar opgeslagen focuspositie als waarde geen null is
+function jumpFocusPosition() {
+    if (!savedFocusPos) {
+        console.log('No saved focus position.');
+        return;
+    }
+
     const el = document.querySelector(savedFocusPos);
 
-    el.focus(); 
-    el.setAttribute('tabindex', '-1');  // element focusbaar maken als het nog niet focusbaar was
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' }); // scrollt naar element, smooth en gecentreerd
+    if (!el) {
+        console.log('Element not found for selector:', savedFocusPos);
+        return;
+    }
+
+    if (!el.matches('a, button, input, textarea, select, [tabindex]')) {
+        el.setAttribute('tabindex', '-1');
+    }
+
+    el.focus();
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     console.log('Jumped to saved focus position:', el);
+}
+
+function loadSavedFocusPosition() {
+    chrome.storage.local.get(['focusPos'], (result) => {
+        if (result.focusPos) {
+            savedFocusPos = result.focusPos;
+            console.log('Loaded saved focus position:', savedFocusPos);
+
+            // Kleine vertraging voor dynamische pagina's
+            setTimeout(() => {
+                jumpFocusPosition();
+            }, 300);
+        } else {
+            console.log('No saved focus position found in storage.');
+        }
+    });
 }
 
 // Logica
 
-document.addEventListener('focusin', updateActiveElement); // Update curActiveElement zodra de focus verandert
+document.addEventListener('focusin', updateActiveElement);
 
-document.body.addEventListener('keydown', async (ev) => { // voert actie uit op basis van toetsenbord input
-    if (ev.key == "S") {
+document.body.addEventListener('keydown', (ev) => {
+    if (ev.key === 'S') {
         updateFocusPosition();
-    }
-});
-
-document.body.addEventListener('keydown', async (ev) => {
-    if (ev.key == "R") {
+        saveSound.play().catch(() => {});
+    } else if (ev.key === 'R') {
         removeFocusPosition();
-    }
-});
-
-document.body.addEventListener('keydown', async (ev) => {
-    if (ev.key == "J") {
+        removedSound.play().catch(() => {});
+    } else if (ev.key === 'J') {
         jumpFocusPosition();
+        jumpSound.play().catch(() => {});
     }
 });
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => { // voert actie uit op basis van popup.js bericht
-if (message.action === 'saveFocusPos') {
-    updateFocusPosition();  
-    }
-else if (message.action === 'removeFocusPos') {
-    removeFocusPosition();
-    }
-else if (message.action === 'jumpToFocus') {
-    jumpFocusPosition();
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message.action === 'saveFocusPos') {
+        updateFocusPosition();
+        sendResponse?.({ ok: true });
+    } else if (message.action === 'removeFocusPos') {
+        removeFocusPosition();
+        sendResponse?.({ ok: true });
+    } else if (message.action === 'jumpToFocus') {
+        jumpFocusPosition();
+        sendResponse?.({ ok: true });
     }
 });
 
-chrome.storage.local.get(['focusPos'], (result) => { // laadt opgeslagen focuspositie in bij laden pagina
-    if (result.focusPos) {
-        savedFocusPos = result.focusPos;
-        console.log('Loaded saved focus position:', savedFocusPos);
-        
-        setTimeout(() => {  // springt bij inladen pagina naar opgeslagen focuspositie
-            jumpFocusPosition();
-        }, 300);
-    }
-    });
+// Laad opgeslagen voorkeur zodra content script start
+loadSavedFocusPosition();
 
 // Bronnen:
 // https://stackoverflow.com/questions/497094/how-do-i-find-out-which-dom-element-has-the-focus
