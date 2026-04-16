@@ -54,7 +54,11 @@ Vandaag heb ik mijn extension verbeterd op basis van feedback,
 zoals het toevoegen van geluid bij acties en het betrouwbaarder maken van het opslaan van de focus met chrome.storage.
 Dit heeft me ongeveer 3 uur gekost.
 
-# Dag 6 14 April
+# Dag 6 13 April
+
+Niet aan opdracht gewerkt i.v.m. Smashing Conference
+
+# Dag 7 14 April
 
 Test met expert op Smashing Conference: Wojciech Blachut. Hij gaf aan geprobeerd te hebben de plugin te breken door de shortkeys tegelijk in te drukken enz.
 De enige manier waarop het hem gelukt is, is door een hard refresh te doen op de browser waardoor de cache verwijderd wordt. Dan vergeet de extension de opgeslagen focus positie. Hij vond dat het goed werkte en zag de potentie erin.
