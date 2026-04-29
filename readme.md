@@ -62,3 +62,8 @@ Niet aan opdracht gewerkt i.v.m. Smashing Conference
 
 Test met expert op Smashing Conference: Wojciech Blachut. Hij gaf aan geprobeerd te hebben de plugin te breken door de shortkeys tegelijk in te drukken enz.
 De enige manier waarop het hem gelukt is, is door een hard refresh te doen op de browser waardoor de cache verwijderd wordt. Dan vergeet de extension de opgeslagen focus positie. Hij vond dat het goed werkte en zag de potentie erin.
+
+# Dag 8 20 April 
+
+Vandaag heb ik gewerkt aan mijn Chrome extension en een in-page menu gemaakt dat je met een shortcut kunt openen en sluiten. Ik heb ervoor gezorgd dat de focus wordt opgeslagen en weer teruggezet, en dat zowel de popup-knoppen als de geïnjecteerde knoppen werken. Dit kostte ongeveer 4 uur.
+Ik heb geleerd dat je dynamisch toegevoegde elementen pas daarna kunt selecteren en dat fouten bovenaan je script alles kunnen breken. Ook begrijp ik nu beter hoe popup en content scripts samenwerken. Morgen ga ik werken aan betere selectors en de gebruikservaring voor screenreader-gebruikers verbeteren.

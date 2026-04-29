@@ -2,12 +2,56 @@
 
 let curActiveElement = document.activeElement;
 let savedFocusPos = null;
+let savedCurrPos = null;
 
 const jumpSound = new Audio(chrome.runtime.getURL('Assets/freesound_community-short-beep-tone-47916.mp3'));
 const removedSound = new Audio(chrome.runtime.getURL('Assets/Elevenlabs_removed-saved-focus.mp3'));
 const saveSound = new Audio(chrome.runtime.getURL('Assets/Elevenlabs_saved-focus.mp3'));
 
 // Functies
+
+function addElement() {
+    const menu = document.createElement('div');
+    menu.id = 'hcd-menu';
+
+    menu.innerHTML = `
+    <h1>Shortkey menu</h1> 
+    <button class="shortkey" id="jumpToFocus">Jump to focus (Shift + J)</button>
+    <button class="shortkey" id="saveFocusPos">Save focus (Shift + S)</button>
+    <button class="shortkey" id="removeFocusPos">Remove focus (Shift + R)</button>
+    <button class="shortkey" id="toggleMenu">Toggle inpage menu (Shift + M)</button>
+    <style>
+    div#hcd-menu {
+        background-color: #333;
+        color: white;
+    }
+    .shortkey {
+        max-width: 30vw;
+        margin-bottom: 8px;
+        padding: 10px;
+        font-size: 14px;
+        background-color: #555;
+        color: white;
+        border: none;
+    }
+    button:hover {
+    background-color: #777;
+    }    
+    h1 {
+    font-size: 24px;
+    }
+    </style>
+    `;
+
+    document.body.prepend(menu);
+}
+
+function removeElement() {
+    const menu = document.getElementById('hcd-menu');
+    if (menu) {
+        menu.remove();
+    }
+}
 
 function updateActiveElement() {
     curActiveElement = document.activeElement;
@@ -44,6 +88,16 @@ function updateFocusPosition() {
     chrome.storage.local.set({ focusPos: selector }, () => {
         console.log('Focus position saved as selector:', savedFocusPos);
     });
+}
+
+function saveCurrentPosition()  {
+    const el = document.activeElement;
+    if (!el) return;
+
+    const selector = getSelectorFromElement(el);
+    if (!selector) return;
+
+    savedCurrPos = selector;
 }
 
 function removeFocusPosition() {
@@ -96,7 +150,7 @@ function loadSavedFocusPosition() {
 
 document.addEventListener('focusin', updateActiveElement);
 
-document.body.addEventListener('keydown', (ev) => {
+document.body.addEventListener('keydown', (ev) => { // shortkey listeners
     if (ev.key === 'S') {
         updateFocusPosition();
         saveSound.play().catch(() => {});
@@ -106,7 +160,36 @@ document.body.addEventListener('keydown', (ev) => {
     } else if (ev.key === 'J') {
         jumpFocusPosition();
         jumpSound.play().catch(() => {});
+    } else if (ev.key === 'M') {
+    const menu = document.getElementById('hcd-menu');
+
+    if (menu) {
+        // SLUITEN
+        removeElement();
+
+        if (savedCurrPos) {
+            const el = document.querySelector(savedCurrPos);
+            if (el) {
+                el.focus();
+            }
+        }
+
+    } else {
+        // OPENEN
+        saveCurrentPosition();
+        addElement();
+            const jumpBtn = menu.querySelector('#jumpToFocus');
+            const saveBtn = menu.querySelector('#saveFocusPos');
+            const removeBtn = menu.querySelector('#removeFocusPos');
+            const toggleBtn = menu.querySelector('#toggleMenu');
+
+        const menu = document.getElementById('hcd-menu');
+        if (menu) {
+            menu.setAttribute('tabindex', '-1');
+            menu.focus();
+        }
     }
+}
 });
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -122,6 +205,32 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     }
 });
 
+jumpBtn.addEventListener('click', () => { // listeners voor geinjecteerde knoppen
+    jumpFocusPosition();
+    jumpSound.play().catch(() => {});
+});
+
+saveBtn.addEventListener('click', () => {
+    updateFocusPosition();
+    saveSound.play().catch(() => {});
+});
+
+removeBtn.addEventListener('click', () => {
+    removeFocusPosition();
+    removedSound.play().catch(() => {});
+});
+
+toggleBtn.addEventListener('click', () => {
+    removeElement();
+
+    if (savedCurrPos) {
+        const el = document.querySelector(savedCurrPos);
+        if (el) {
+            el.focus();
+        }
+    }
+});
+
 // Laad opgeslagen voorkeur zodra content script start
 loadSavedFocusPosition();
 
@@ -130,3 +239,5 @@ loadSavedFocusPosition();
 // https://www.youtube.com/watch?v=TP-v0pW1c0E
 // https://developer.chrome.com/docs/extensions/develop/concepts/messaging
 // https://developer.chrome.com/docs/extensions/reference/api/storage
+// https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme
+// https://developer.mozilla.org/en-US/docs/Web/API/Document/prepend

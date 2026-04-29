@@ -3,7 +3,7 @@
 const saveBtn = document.querySelector('.saveFocusPos');
 const removeBtn = document.querySelector('.removeFocusPos');
 const jumpBtn = document.querySelector('.jumpToFocus');
-const statusEl = document.querySelector('#status');
+const toggleMenu = document.querySelector('.toggleMenu');
 
 // Functies
 // Logica
@@ -21,4 +21,9 @@ removeBtn.addEventListener('click', async () => {
 jumpBtn.addEventListener('click', async () => {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     chrome.tabs.sendMessage(tab.id, { action: 'jumpToFocus'});
+});
+
+toggleMenu.addEventListener('click', async () => {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    chrome.tabs.sendMessage(tab.id, { action: 'removeElement'});
 });
