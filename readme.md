@@ -3,6 +3,12 @@ Hoeveel tijd heeft dat gekost?
 Wat heb ik geleerd?
 Wat ga ik morgen doen? -->
 
+# Opdracht HCD Ihab
+
+De beginplek van de focus state is op bijna elke webpagina gewoon helemaal bovenaan de body. 
+Maar meestal kan je hele stukken website gewoon overslaan. 
+Het zou handig zijn als je voor websites die je veel gebruikt de startpositie van de focus state zelf zou kunnen bepalen.
+
 # Dag 1 30 Maart
 
 Vandaag heb ik gewerkt aan mijn Chrome extension en vooral geprobeerd te snappen hoe `content.js` en `popup.js` samenwerken. Ik ben vooral bezig geweest met debuggen en ervoor zorgen dat ik focusveranderingen op een pagina kan detecteren. Dit heeft me ongeveer 3 uur gekost. Ik heb geleerd dat popup en content script echt gescheiden zijn en dat je messages moet gebruiken om ze met elkaar te laten praten. Morgen ga ik verder met het opslaan van het huidige focus-element wanneer je op de knop drukt, en daarna proberen om daar later weer automatisch naartoe te springen.
@@ -11,12 +17,9 @@ Vandaag heb ik gewerkt aan mijn Chrome extension en vooral geprobeerd te snappen
 
 De artikelen van Vasilis gaan over dat je niet moet ontwerpen voor “iedereen tegelijk”, maar juist voor één specifiek persoon of een kleine groep, bijvoorbeeld iemand met een beperking. Door zo gericht te werken, kom je op nieuwe ideeën die uiteindelijk voor meer mensen goed werken. In het tweede artikel zeggen ze dat je soms juist designregels moet omdraaien of breken om creatiever te worden en betere oplossingen te bedenken.
 
-# User test 1 - Ihab
+# Dag 2 31 Maart - Testdag 1 met Ihab
 
-Ihab gebruikt geen google extensions, hij geeft aan dat een extension met de functionaliteiten van mijn concept niet altijd handig zijn,
-maar wel handig kunnen zijn. Ik ga doorbouwen aan een nuttige extension voor hem
-
-# Dag 2 31 Maart
+Het testmoment met Ihab verliep prima, ik heb vooral geluisterd naar de vragen van andere studenten, en zelf nog vragen gesteld. Dit omdat mijn prototype nog niet functioneel was. Ik kreeg die dag vooral veel terug dat veel dingen al bestaan, en dat het best lastig kan worden om een origineel prototype te ontwikkelen. Ihab gaf aan dat screenreaders vaak al een bepaalde functie hebben, om sneller te navigeren.
 
 Vandaag heb ik verder gewerkt aan mijn Chrome extension en me vooral gericht op het opslaan en terugzetten van focus. Ik heb geleerd hoe ik data kan opslaan met chrome.storage en hoe ik een element later weer kan terugvinden en focussen. Ook heb ik het zo gemaakt dat de focus automatisch wordt gezet bij het laden van de pagina. Dit heeft me ongeveer 3 uur gekost. Morgen wil ik het robuuster maken en verder testen.
 
@@ -39,7 +42,7 @@ Server uit afval gevist en hergebruikt als publieke server
 
 Vrije dag
 
-# Dag 4 7 April
+# Dag 4 7 April - Testdag 2 met Ihab
 
 Testdag -> Positieve reactie, het ontwerp bevalt. Wel een aantal (mogelijke) toevoegingen:
 
@@ -50,20 +53,23 @@ Testdag -> Positieve reactie, het ontwerp bevalt. Wel een aantal (mogelijke) toe
 
 # Dag 5 8 April
 
-Vandaag heb ik mijn extension verbeterd op basis van feedback, 
-zoals het toevoegen van geluid bij acties en het betrouwbaarder maken van het opslaan van de focus met chrome.storage.
-Dit heeft me ongeveer 3 uur gekost.
+Vandaag heb ik mijn extension verbeterd op basis van feedback, zoals het betrouwbaarder maken van het opslaan van de focus met chrome.storage. 
+Ik heb hierbij vooral gekeken naar hoe de bestaande functionaliteiten stabieler en duidelijker gebruikt kunnen worden, 
+zodat de gebruiker beter feedback krijgt op wat er gebeurt.
 
 # Dag 6 13 April
 
-Niet aan opdracht gewerkt i.v.m. Smashing Conference
+Niet aan opdracht gewerkt i.v.m. Smashing Conference.
 
-# Dag 7 14 April
+# Dag 7 14 April - Testdag 3 met Wojchiech op Smashing Conference
 
-Test met expert op Smashing Conference: Wojciech Blachut. Hij gaf aan geprobeerd te hebben de plugin te breken door de shortkeys tegelijk in te drukken enz.
-De enige manier waarop het hem gelukt is, is door een hard refresh te doen op de browser waardoor de cache verwijderd wordt. Dan vergeet de extension de opgeslagen focus positie. Hij vond dat het goed werkte en zag de potentie erin.
+Test met expert op Smashing Conference: Wojciech Blachut, Software Engineer bij Hitachi Energy. Hij gaf aan geprobeerd te hebben de plugin te breken door de shortkeys tegelijk in te drukken enz. De enige manier waarop het hem gelukt is, is door een hard refresh te doen op de browser waardoor de cache verwijderd wordt. Dan vergeet de extension de opgeslagen focus positie. Hij vond dat het goed werkte en zag de potentie erin. Hij had verder geen concrete feedback.
 
 # Dag 8 20 April 
 
 Vandaag heb ik gewerkt aan mijn Chrome extension en een in-page menu gemaakt dat je met een shortcut kunt openen en sluiten. Ik heb ervoor gezorgd dat de focus wordt opgeslagen en weer teruggezet, en dat zowel de popup-knoppen als de geïnjecteerde knoppen werken. Dit kostte ongeveer 4 uur.
 Ik heb geleerd dat je dynamisch toegevoegde elementen pas daarna kunt selecteren en dat fouten bovenaan je script alles kunnen breken. Ook begrijp ik nu beter hoe popup en content scripts samenwerken. Morgen ga ik werken aan betere selectors en de gebruikservaring voor screenreader-gebruikers verbeteren.
+
+# Dag 9 21 April Test Ihab 
+
+Ik heb nonsense toegevoegd met de audio cues voor het opslaan, verwijderen en springen naar een element. Ihab gaf aan dat hij het prettiger vond als er een toon klonk, i.p.v. een stem. Dit omdat het verwarrend werkt samen met een screenreader. Dit ga ik aanpassen. Verder kwamen we erachter tijdens het testen dat het programma maar één shortkey kan opslaan. Het moet er één per website kunnen opslaan, dus dit wordt ook aangepast in de laatste versie.

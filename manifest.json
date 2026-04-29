@@ -19,8 +19,8 @@
     "web_accessible_resources": [
     {
         "resources": ["Assets/freesound_community-short-beep-tone-47916.mp3",
-        "Assets/Elevenlabs_removed-saved-focus.mp3",
-        "Assets/Elevenlabs_saved-focus.mp3"
+        "Assets/universfield-new-notification-07-210334.mp3",
+        "Assets/existentialtaco-confirm-tap-394001.mp3"
     ],
         "matches": ["<all_urls>"]
     }
