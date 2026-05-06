@@ -23,6 +23,10 @@ Het testmoment met Ihab verliep prima, ik heb vooral geluisterd naar de vragen v
 
 Vandaag heb ik verder gewerkt aan mijn Chrome extension en me vooral gericht op het opslaan en terugzetten van focus. Ik heb geleerd hoe ik data kan opslaan met chrome.storage en hoe ik een element later weer kan terugvinden en focussen. Ook heb ik het zo gemaakt dat de focus automatisch wordt gezet bij het laden van de pagina. Dit heeft me ongeveer 3 uur gekost. Morgen wil ik het robuuster maken en verder testen.
 
+# Week 1 Samenvatting
+
+Deze week heb ik gewerkt aan een Chrome extension waarmee gebruikers zelf de startpositie van de focus state kunnen bepalen. Ik heb geleerd hoe content.js en popup.js samenwerken via messages en hoe ik focus-elementen kan opslaan met chrome.storage en later automatisch terugzetten. Tijdens het testmoment met Ihab kreeg ik feedback over bestaande oplossingen en de uitdaging om een origineel prototype te maken.
+
 # Weekly Nerd - Rosa
 
 Wat is een hacker: 
@@ -51,6 +55,10 @@ Testdag -> Positieve reactie, het ontwerp bevalt. Wel een aantal (mogelijke) toe
 - Optie om meerdere shortcuts toe te voegen
 - Overzicht van de shortcuts die je al hebt gemaakt
 
+# Week 2 Samenvatting
+
+Deze week heb ik tijdens de Weekly Nerd geleerd over hackers, planned obsolescence en hoe reparatie van technologie vaak bewust moeilijk wordt gemaakt. Daarnaast had ik een tweede testdag met Ihab. Mijn prototype kreeg een positieve reactie en ik ontving feedback over mogelijke toevoegingen, zoals geluid bij focus, uitleg in de extension, meerdere shortcuts en een overzicht van opgeslagen shortcuts.
+
 # Dag 5 8 April
 
 Vandaag heb ik mijn extension verbeterd op basis van feedback, zoals het betrouwbaarder maken van het opslaan van de focus met chrome.storage. 
@@ -60,6 +68,11 @@ zodat de gebruiker beter feedback krijgt op wat er gebeurt.
 # Dag 6 13 April
 
 Niet aan opdracht gewerkt i.v.m. Smashing Conference.
+
+# Week 3 Samenvatting
+
+Deze week heb ik verder gewerkt aan het verbeteren van mijn Chrome extension op basis van de ontvangen feedback. Ik heb vooral gewerkt aan het stabieler maken van het opslaan van focus met chrome.storage en gekeken hoe de gebruiker duidelijkere feedback kan krijgen tijdens het gebruik van de extension. Daarnaast heb ik door de Smashing Conference één dag niet aan de opdracht gewerkt.
+
 
 # Dag 7 14 April - Testdag 3 met Wojchiech op Smashing Conference
 
@@ -73,3 +86,7 @@ Ik heb geleerd dat je dynamisch toegevoegde elementen pas daarna kunt selecteren
 # Dag 9 21 April Test Ihab 
 
 Ik heb nonsense toegevoegd met de audio cues voor het opslaan, verwijderen en springen naar een element. Ihab gaf aan dat hij het prettiger vond als er een toon klonk, i.p.v. een stem. Dit omdat het verwarrend werkt samen met een screenreader. Dit ga ik aanpassen. Verder kwamen we erachter tijdens het testen dat het programma maar één shortkey kan opslaan. Het moet er één per website kunnen opslaan, dus dit wordt ook aangepast in de laatste versie.
+
+# Week 4 Samenvatting
+
+Deze week heb ik mijn Chrome extension getest met een expert op de Smashing Conference. De feedback was positief en de extension bleek stabiel, behalve na een harde refresh waarbij de opgeslagen focus verloren gaat. Daarnaast heb ik een in-page menu toegevoegd met shortcuts en gewerkt aan audio cues. Uit de test met Ihab bleek dat tonen beter werken dan stemmen en dat de extension meerdere shortcuts per website moet kunnen opslaan.
